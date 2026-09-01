@@ -1,0 +1,108 @@
+.image-placeholder {
+  width: 100%;
+  background-color: var(--bg-muted);
+  background-image: radial-gradient(var(--border-color) 0.75px, transparent 0.75px);
+  background-size: 18px 18px;
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-lg);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  overflow: hidden;
+  box-sizing: border-box;
+  transition: all var(--transition-normal);
+}
+
+.image-placeholder:hover {
+  border-color: var(--border-navy-subtle);
+  background-color: #F6F8FA;
+}
+
+/* Subtle corner registration accents */
+.image-placeholder::before,
+.image-placeholder::after {
+  content: '';
+  position: absolute;
+  width: 8px;
+  height: 8px;
+  border-color: var(--border-navy-subtle);
+  pointer-events: none;
+  opacity: 0.6;
+}
+
+.image-placeholder::before {
+  top: 8px;
+  left: 8px;
+  border-top: 1.5px solid var(--border-navy-subtle);
+  border-left: 1.5px solid var(--border-navy-subtle);
+}
+
+.image-placeholder::after {
+  bottom: 8px;
+  right: 8px;
+  border-bottom: 1.5px solid var(--border-navy-subtle);
+  border-right: 1.5px solid var(--border-navy-subtle);
+}
+
+.image-placeholder__content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.65rem;
+  padding: 1.5rem;
+  text-align: center;
+  z-index: 1;
+}
+
+.image-placeholder__icon-wrap {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background-color: var(--bg-primary);
+  border: 1px solid var(--border-color);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: var(--shadow-subtle);
+  transition: transform var(--transition-fast);
+}
+
+.image-placeholder:hover .image-placeholder__icon-wrap {
+  transform: scale(1.05);
+}
+
+.image-placeholder__icon {
+  color: var(--color-primary-navy);
+  opacity: 0.7;
+}
+
+.image-placeholder__label {
+  font-size: 0.6875rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  background-color: rgba(255, 255, 255, 0.85);
+  padding: 0.2rem 0.6rem;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-color);
+}
+
+/* Image Container when src exists */
+.image-container {
+  width: 100%;
+  position: relative;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  border: 1px solid var(--border-color);
+  background-color: var(--bg-primary);
+}
+
+.image-container__img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}

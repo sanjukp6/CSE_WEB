@@ -1,0 +1,23 @@
+.activities-section {
+  background-color: var(--bg-primary);
+}
+
+.activities-section__grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.75rem;
+}
+
+@media (max-width: 992px) {
+  .activities-section__grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1.25rem;
+  }
+}
+
+@media (max-width: 640px) {
+  .activities-section__grid {
+    grid-template-columns: 1fr;
+    gap: 1.25rem;
+  }
+}
